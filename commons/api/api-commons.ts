@@ -12,7 +12,9 @@ export class APICommons {
             baseURL: config.api.base_url,
             extraHTTPHeaders: {
                 'accept': 'application/vnd.github+json',
-                'Authorization': config.api.bearer_token
+                ...(process.env.GITHUB_TOKEN
+                    ? { 'Authorization': `Bearer ${process.env.GITHUB_TOKEN}` }
+                    : {})
             }
         })
     }

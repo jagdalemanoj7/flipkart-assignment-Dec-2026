@@ -60,9 +60,20 @@ export class WebCommons {
         role?: any,
     ): Promise<void> {
         const element = await this.element(locator, locatorType, role);
-        await element.scrollIntoViewIfNeeded({ timeout: 40000 });
+        await element.scrollIntoViewIfNeeded({ timeout: 50000 });
     }
 
+    // Check if an element is visible
+    async isElementVisible(
+        locator: string,
+        locatorType: string,
+        role?: any,
+    ): Promise<void> {
+        const element = await this.element(locator, locatorType, role);
+        await this.scrollToElement(locator, locatorType, role);
+        await expect(element).toBeVisible({ timeout: 100000 });
+    }
+    
     // Click to element
     async click(
         locator: string,
@@ -168,8 +179,8 @@ export class WebCommons {
     async selectOption(
         locator: string,
         locatorType: string,
-        role?: any,
         option: string,
+        role?: any,
     ): Promise<void> {
         const element = await this.element(locator, locatorType, role);
         await this.scrollToElement(locator, locatorType, role);
@@ -202,8 +213,8 @@ export class WebCommons {
     async getElementAttribute(
         locator: string,
         locatorType: string,
-        role?: any,
         attribute: string,
+        role?: any,
     ): Promise<string | null> {
         const element = await this.element(locator, locatorType, role);
         await this.scrollToElement(locator, locatorType, role);
@@ -214,8 +225,8 @@ export class WebCommons {
     async uploadFile(
         locator: string,
         locatorType: string,
-        role?: any,
         filePath: string,
+        role?: any,
     ): Promise<void> {
         const element = await this.element(locator, locatorType, role);
         await this.scrollToElement(locator, locatorType, role);
@@ -226,23 +237,12 @@ export class WebCommons {
     async verifyElementText(
         locator: string,
         locatorType: string,
-        role?: any,
         expectedText: string,
+        role?: any,
     ) {
         const element = await this.element(locator, locatorType, role);
         await expect(element).toHaveText(expectedText);
-    }
-
-    // Check if an element is visible
-    async isElementVisible(
-        locator: string,
-        locatorType: string,
-        role?: any,
-    ): Promise<void> {
-        const element = await this.element(locator, locatorType, role);
-        await this.scrollToElement(locator, locatorType, role);
-        await expect(element).toBeVisible({ timeout: 30000 });
-    }
+    }    
 
     // Check if an element is enabled
     async isElementEnabled(

@@ -19,20 +19,29 @@ export class CookiesPageSteps {
 
     // verify the cookies popup page logo's are displayed
     async verifyCookiesPopupLogosIsDisplayed() {
-        await this.web.isElementVisible(cookiesPage.cookiesCreatioLogo, "xpath");
+        await this.web.isElementVisible(
+            cookiesPage.cookiesCreatioLogo,
+            "xpath",
+        );
         await this.web.isElementVisible(cookiesPage.cookiebotLogo, "xpath");
     }
 
     // verify the contents of cookies page
     async verifyCookiesPopupContent(expectedContent: string) {
         await this.web.isElementVisible(cookiesPage.cookiesContent, "xpath");
-        const actualContent: string | null = await this.web.getElementText(cookiesPage.cookiesContent, "xpath");
+        const actualContent: string | null = await this.web.getElementText(
+            cookiesPage.cookiesContent,
+            "xpath",
+        );
         await this.web.compareText(actualContent, expectedContent);
     }
 
     // verify all the selection buttons displayed in the cookies popup.
     async verifyCookiesPageSelectionButtons() {
-        await this.web.isElementVisible(cookiesPage.cookiesAllowAllButton, "xpath");
+        await this.web.isElementVisible(
+            cookiesPage.cookiesAllowAllButton,
+            "xpath",
+        );
         await this.web.isElementVisible(
             cookiesPage.cookiesAllowSelectionBtton,
             "xpath",
@@ -109,7 +118,6 @@ export class CookiesPageSteps {
 
     // verfy cookies poopup closed
     async verifyCookiesPopupClosed() {
-        await this.web.isElementHidden(cookiesPage.cookiesHeader, 'xpath')
+        await this.web.isElementHidden(cookiesPage.cookiesHeader, "xpath");
     }
-
 }

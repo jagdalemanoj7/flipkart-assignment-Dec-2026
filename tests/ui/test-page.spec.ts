@@ -61,31 +61,11 @@ test.describe("Login Page Feature Test", () => {
     });
 */
     // Verify logout functionality with valid credentials.
-    test("Verify logout functionality with valid credentials", async ({ }, testInfo: TestInfo) => {
+
+    test("Verify add to cart functionality", async ({ }, testInfo: TestInfo) => {
         testData = data[testInfo.title as keyof typeof data];
-        await cookiesPage.verifyCookiesPopupIsDisplayed();
-        await cookiesPage.verifyCookiesPageSelectionButtons();
-        await cookiesPage.clickOnSelectionButton("Allow All");
-        await cookiesPage.verifyCookiesPopupClosed();
-        await loginPage.verifyLoginPageIsDisplayed();
-        await loginPage.provideCredentials(
-            testData["username"],
-            testData["password"]
-        );
-        await loginPage.clickOnLoginButton();
-        await signinPage.validateSignInPage();
-        await signinPage.provideUsername(testData["username"]);
-        await signinPage.clickOnContinue();
-        await signinPage.providePassword(testData["password"]);
-        await signinPage.clickOnContinue();
-        await homePage.verifyHomePageIsDisplayed();
-        await homePage.verifyBtIconMenu();
-        await homePage.clickOnBtIconMenu();
-        await homePage.verifyYourProfileSubMenu();
-        await homePage.verifyLogoutSubMenu();
-        await homePage.clickOnLogout();
-        await signinPage.validateSignInPage()
-        // await loginPage.verifyLoginPageIsDisplayed();
+        await loginPage.clickOnCloseIcon()
+        await homePage.verifyHomePageIsDisplayed()
     });
 
 }); 

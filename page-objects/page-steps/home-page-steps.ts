@@ -1,6 +1,6 @@
 import { Page } from "@playwright/test";
 import { WebCommons } from "../../commons/ui/web-commons.ts";
-import homePage from "../page-elements/home-page-elements.json" with {type: "json"}
+import homePage from "../page-elements/home-page-elements.json" with { type: "json" };
 
 export class HomePageSteps {
     page: Page;
@@ -13,15 +13,19 @@ export class HomePageSteps {
 
     // Method to verify home page is displayed or not
     async verifyHomePageIsDisplayed(): Promise<void> {
-        // await this.web.isElementVisible(homePage.catLogo, 'xpath')
-        // await this.web.isElementVisible(homePage.youHaveNoActiveSiteLabel, 'xpath')
-        // await this.web.isElementVisible(homePage.getAfreeTrial, 'xpath')
-        await this.web.isElementVisible(homePage.creatioLogo, 'xpath')
-        // await this.web.isElementVisible(homePage.emailId, 'xpath')
-        // await this.web.isElementVisible(homePage.orgBTA, 'xpath')
+        await this.web.isElementVisible(homePage.flipkartLogo, "xpath");
+        await this.web.isElementVisible(homePage.travelLink, "xpath");
+        await this.web.isElementVisible(
+            homePage.deliveryAddressRightArrow,
+            "xpath",
+        );
+        await this.web.isElementVisible(homePage.searchTextBox, "xpath");
+        await this.web.isElementVisible(homePage.profileIcon, "xpath");
+        await this.web.isElementVisible(homePage.moreLink, "xpath");
+        await this.web.isElementVisible(homePage.cartLink, "xpath");
     }
 
-    // verify Home menu
+    /*     // verify Home menu
     async verifyHomeMenu(): Promise<void> {
         await this.web.isElementVisible(homePage.homeMenu, 'xpath')
         await this.web.isElementEnabled(homePage.homeMenu, 'xpath')
@@ -140,5 +144,5 @@ export class HomePageSteps {
     // click on Get A Free Trial
     async clickOnGetFreeTrial(): Promise<void> {
         await this.web.click(homePage.getAfreeTrial, 'xpath')
-    }
+    } */
 }

@@ -1,0 +1,22 @@
+{
+  "name": "playwright-tdd-framework",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test tests/ui --ui",
+    "test:t": "playwright test tests/ui/test-page.spec.ts --headed",
+    "test:headed": "playwright test tests/ui --headed",
+    "test:debug": "npx playwright test tests/ui/test-page.spec.ts --debug",
+    "test:report": "npx playwright show-report",
+    "ui":"npx playwright test tests/ui/ui-tests.spec.ts --project=chromium  --headed",
+    "failed":"npx playwright test --last-failed  --headed",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

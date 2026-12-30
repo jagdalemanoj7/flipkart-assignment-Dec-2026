@@ -7,7 +7,7 @@ import config from "../../config/config.json" with { type: "json" };
 export class LoginPageSteps {
     page: Page;
     web: WebCommons;
-    
+
     // Constructor to initialize the page and web commons
     constructor(page: Page) {
         this.page = page;
@@ -20,7 +20,12 @@ export class LoginPageSteps {
         // await this.web.
     }
 
-    // verify login page is displayed
+    // Method to click on the close icon of the login page
+    async clickOnCloseIcon(): Promise<void> {
+        await this.web.click(loginPage.closeIcon, "xpath");
+    }
+
+    /* // verify login page is displayed
     async verifyLoginPageIsDisplayed(): Promise<void> {
         await this.web.isElementVisible(loginPage.loginFormTitle, "xpath");
     }
@@ -29,12 +34,12 @@ export class LoginPageSteps {
     async provideCredentials(username:string, password?:string): Promise<void> {
         await this.web.enterText(
             loginPage.emailText, "getByRole", 
-            config.app.username, "textbox"
+            username, "textbox"
         );
         if(password){
             await this.web.enterText(
                 loginPage.passwordText,"getByRole",
-                config.app.password, "textbox",
+                password, "textbox",
             );
         }
     }
@@ -84,5 +89,5 @@ export class LoginPageSteps {
     // verify user is logged out successfully
     async verifyUserIsLoggedOut(): Promise<void> {
         await this.web.isElementVisible(loginPage.loginFormTitle, "xpath");
-    }
+    } */
 }
