@@ -1,0 +1,21 @@
+{
+    "loginFormTitle": "span.form-title",
+    "emailLabel": "Business email",
+    "emailText": "Business email",
+    "passwordLabel": "Password",
+    "passwordText": "Password",
+    "loginErrorMessage": " Invalid email or password",
+    "forgotPasswordLink": "Forgot password",
+    "forgotPasswordConfirmationMessage": "Almost done!",
+    "showPasswordIcon": "mat-icon[role='button']",
+    "loginButton": "crt-button.login-button",
+    "dontHaveAccountLabel": "span.login-question",
+    "signUpButton": "crt-button.sign-up-button",
+    "orLogInUsingLabel": "label.social-buttons-label",
+    "linkedInIcon": "ts-social-button[title='LinkedIn']",
+    "googleIcon": "ts-social-button[title='Google']",
+    "plaformFooterLabel": "One Platform",
+    "freedomFooterLabel": "Freedom",
+    "genuineCareFooterLabel": "Genuine Care",
+    "cookiebotWidget": "div#CookiebotWidget"
+}

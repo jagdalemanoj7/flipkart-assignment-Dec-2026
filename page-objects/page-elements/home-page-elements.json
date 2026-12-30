@@ -1,0 +1,18 @@
+{    
+    "creatioLogo": "div.toolbar-logo-wrapper",
+    "homeMenu":"top-bar-application-hub-link",
+    "userMenu":"top-bar-user-link",
+    "settingsMenu":"top-bar-security-link",
+    "auditLogMenu":"top-bar-audit-log-link",
+    "emailId":"span.app-header__identity-email",
+    "orgBTA":"span.app-header__identity-org",
+    "btMenu": "div.user-profile-wrap",
+    "logOutSubMenu": "Log out",
+    "yourProfileSubMenu": "Your profile",
+    "catLogo": "div.cat-block",
+    "youHaveNoActiveSiteLabel": "div.text-block",
+    "getAfreeTrial": "div.button-block",
+    "applHubLink": "Application Hub",
+    "usersLink": "Users",
+    "siteMenu": "Site: "
+}
