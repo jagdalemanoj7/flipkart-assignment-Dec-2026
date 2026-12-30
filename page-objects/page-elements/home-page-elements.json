@@ -1,14 +1,16 @@
-{    
-    "flipkartLogo": "//div/img[contains(@src,'rukminim2.flixcart.com/fk-p-flap/52')]",    
-    "sixMinuteLink":"(//a[contains(@href,'/flipkart-minutes-store?')])[1]",
-    "value365Link":"//a[contains(@href,'/hypervalue-tab-at')]",
-    "travelLink":"//a[contains(@href,'/flights-travel-uhp-at-store?marketplace=FKT')]",
-    "deliveryAddressRightArrow":"//div/following-sibling::*[local-name()='svg']",
-    "searchTextBox":"div.lfFUxn",
-    "profileIcon":"//a[contains(@class,'K05FV0')]/child::img",
-    "moreLink":"//a/child::span[contains(text(),'More')]",
-    "cartLink":"//a[contains(@href,'/viewcart?')]",
-    "categorySection":"//div[contains(@data-item-key,'16')]",
-    "floatingImg":"div.KuMtSe",
-    "suggestedItemsLink":"//div[contains(text(),'Suggested')]"
+{
+    "flipkartLogo": "//div/img[contains(@src,'rukminim2.flixcart.com/fk-p-flap/52')]",
+    "sixMinuteLink": "(//a[contains(@href,'/flipkart-minutes-store?')])[1]",
+    "value365Link": "//a[contains(@href,'/hypervalue-tab-at')]",
+    "travelLink": "//a[contains(@href,'/flights-travel-uhp-at-store?marketplace=FKT')]",
+    "deliveryAddressRightArrow": "//div/following-sibling::*[local-name()='svg']",
+    "searchTextBar": "div.lfFUxn",
+    "searchIcon": "(//button[contains(@title, 'Search for Products, Brands and More')])[1]/child::*[local-name()='svg']",
+    "searchTextBox": "(//input[contains(@placeholder, 'Search for Products, Brands and More')])[1]",    
+    "profileIcon": "//a[contains(@class,'K05FV0')]/child::img",
+    "moreLink": "//a/child::span[contains(text(),'More')]",
+    "cartLink": "//a[contains(@href,'/viewcart?')]",
+    "categorySection": "//div[contains(@data-item-key,'16')]",
+    "floatingImg": "div.KuMtSe",
+    "suggestedItemsLink": "//div[contains(text(),'Suggested')]"
 }

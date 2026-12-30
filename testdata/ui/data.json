@@ -1,6 +1,10 @@
 {
-    "Verify Cookies pop-up contents is displayed": {
-        "content": "We may use cookies and similar technologies to collect information about the ways you interact with and use the website, to support and enhance features and functionality"
+    "Verify add to cart functionality": {
+        "searchText": "mobile",
+        "searchEnter": "Enter",
+        "searchValidationMessage": "Showing 1 – 24 of 8,363 results for",
+        "noOfMobiles":[9, 10]
+        
     },
     "Verify login functionality with valid credentials":{
         "username":"bharattechacademy5@outlook.com",

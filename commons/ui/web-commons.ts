@@ -85,6 +85,29 @@ export class WebCommons {
         await element.click();
     }
 
+    // Scroll to specified nth element
+    async scrollToNthElement(
+        locator: string,
+        locatorType: string,
+        index: number,
+        role?: any,
+    ): Promise<void> {
+        const element = await this.element(locator, locatorType, role);
+        await element.nth(index).scrollIntoViewIfNeeded({ timeout: 50000 });
+    }
+
+    // Click on nth element
+    async clickOnNthElement(
+        locator: string,
+        locatorType: string,
+        index: number,
+        role?: any,
+    ): Promise<void> {
+        const element = await this.element(locator, locatorType, role);
+        // await this.scrollToNthElement(locator, locatorType, index, role);
+        await element.nth(index).click();
+    } 
+
     // Double Click
     async doubleClick(
         locator: string,
@@ -191,11 +214,12 @@ export class WebCommons {
     async getElementText(
         locator: string,
         locatorType: string,
+        index: number,
         role?: any,
     ): Promise<string | null> {
         const element = await this.element(locator, locatorType, role);
-        await this.scrollToElement(locator, locatorType, role);
-        return await element.textContent();
+        // await this.scrollToElement(locator, locatorType, role);
+        return await element.nth(index).textContent();
     }
 
     // get the text from element using innerText() method
@@ -294,4 +318,19 @@ export class WebCommons {
 
     // verify expected value contains actual value
     async verifyValueContains(actual: string, expected: string) { }
+
+     // custum wait
+    async waitForTimeout(timeout: number): Promise<void> {
+        await this.page.waitForTimeout(timeout)
+    }
+
+    //  wait for page load
+    async waitForLoadPage(): Promise<void> {
+        await this.page.waitForLoadState("load")
+    }
+
+    //  wait for dom content load
+    async waitForLoadDOMContent(): Promise<void> {
+        await this.page.waitForLoadState("domcontentloaded")
+    }
 }

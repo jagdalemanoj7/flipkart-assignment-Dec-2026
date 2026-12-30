@@ -1,11 +1,11 @@
 import { test, TestInfo } from "@playwright/test";
-import { CookiesPageSteps } from "../../page-objects/page-steps/cookies-page-steps.ts";
+import { ResultsPageSteps } from "../../page-objects/page-steps/results-page-steps.ts";
 import { HomePageSteps } from "../../page-objects/page-steps/home-page-steps.ts";
 import { LoginPageSteps } from "../../page-objects/page-steps/login-page-steps.ts";
-import { SigninPageSteps } from "../../page-objects/page-steps/signin-page-steps.ts"
+import { SigninPageSteps } from "../../page-objects/page-steps/signin-page-steps.ts";
 import data from "../../testdata/ui/data.json" with { type: "json" };
 
-let cookiesPage: CookiesPageSteps;
+let resultsPageSteps: ResultsPageSteps;
 let loginPage: LoginPageSteps;
 let homePage: HomePageSteps;
 let signinPage: SigninPageSteps;
@@ -13,17 +13,30 @@ let testData: any;
 let testInfo: TestInfo;
 
 test.describe("Login Page Feature Test", () => {
-
     // Before each test, initialize the page objects and launch the application.
     test.beforeEach(async ({ page }) => {
-        cookiesPage = new CookiesPageSteps(page);
+        resultsPageSteps = new ResultsPageSteps(page);
         loginPage = new LoginPageSteps(page);
-        signinPage = new SigninPageSteps(page)
+        signinPage = new SigninPageSteps(page);
         homePage = new HomePageSteps(page);
         await loginPage.launchApplication();
     });
 
-/*  // Verify login functionality with valid credentials.
+    test("Verify add to cart functionality", async ({}, testInfo: TestInfo) => {
+        testData = data[testInfo.title as keyof typeof data];
+        await loginPage.clickOnCloseIcon();
+        await homePage.verifyHomePageIsDisplayed();
+        await homePage.searchProductAndValidate(
+            testData["searchText"],
+            testData["searchValidationMessage"],
+            testData["searchValidationMessage"],
+        );
+        await resultsPageSteps.verifyItemCheckedAndAddedToCompareTray(
+            testData["noOfMobiles"],
+        );
+    });
+
+    /*  // Verify login functionality with valid credentials.
     test("Verify login functionality with valid credentials", async ({ }, testInfo: TestInfo) => {
         testData = data[testInfo.title as keyof typeof data];
         await cookiesPage.verifyCookiesPopupIsDisplayed();
@@ -61,11 +74,4 @@ test.describe("Login Page Feature Test", () => {
     });
 */
     // Verify logout functionality with valid credentials.
-
-    test("Verify add to cart functionality", async ({ }, testInfo: TestInfo) => {
-        testData = data[testInfo.title as keyof typeof data];
-        await loginPage.clickOnCloseIcon()
-        await homePage.verifyHomePageIsDisplayed()
-    });
-
-}); 
+});

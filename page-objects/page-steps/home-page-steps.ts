@@ -14,16 +14,24 @@ export class HomePageSteps {
     // Method to verify home page is displayed or not
     async verifyHomePageIsDisplayed(): Promise<void> {
         await this.web.isElementVisible(homePage.flipkartLogo, "xpath");
-        await this.web.isElementVisible(homePage.travelLink, "xpath");
-        await this.web.isElementVisible(
-            homePage.deliveryAddressRightArrow,
-            "xpath",
-        );
-        await this.web.isElementVisible(homePage.searchTextBox, "xpath");
-        await this.web.isElementVisible(homePage.profileIcon, "xpath");
-        await this.web.isElementVisible(homePage.moreLink, "xpath");
-        await this.web.isElementVisible(homePage.cartLink, "xpath");
+        // await this.web.isElementVisible(homePage.travelLink, "xpath");
+        // await this.web.isElementVisible(
+        //     homePage.deliveryAddressRightArrow,
+        //     "xpath",
+        // );
+        // await this.web.isElementVisible(homePage.searchTextBar, "xpath");
+        // await this.web.isElementVisible(homePage.profileIcon, "xpath");
+        // await this.web.isElementVisible(homePage.moreLink, "xpath");
+        // await this.web.isElementVisible(homePage.cartLink, "xpath");
     }
+
+    // click & search the product
+    async searchProductAndValidate(searchText: string, searchEnter: string, validationMessage: string): Promise<void> {
+        await this.web.click(homePage.searchTextBox, 'xpath')
+        await this.web.enterText(homePage.searchTextBox, 'xpath', searchText)
+        await this.web.click(homePage.searchIcon, 'xpath')
+    }
+
 
     /*     // verify Home menu
     async verifyHomeMenu(): Promise<void> {

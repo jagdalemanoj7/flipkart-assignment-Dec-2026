@@ -1,9 +1,9 @@
 import { Page } from "@playwright/test";
-import cookiesPage from "../page-elements/cookies-page-elements.json" with { type: "json" };
+import resultsPage from "../page-elements/results-page-elements.json" with { type: "json" };
 import { WebCommons } from "../../commons/ui/web-commons.ts";
 
 // This class contains all common methods and step definations related to cookies on login page
-export class CookiesPageSteps {
+export class ResultsPageSteps {
     page: Page;
     web: WebCommons;
 
@@ -12,12 +12,22 @@ export class CookiesPageSteps {
         this.web = new WebCommons(this.page);
     }
 
-    //Method to verify cookie page is displayed
-    async verifyCookiesPopupIsDisplayed() {
-        await this.web.isElementVisible(cookiesPage.cookiesHeader, "xpath");
+    // Method to verify results page is displayed
+    async verifyResultsPageIsDisplayed() {
+        await this.web.waitForLoadPage()
+        await this.web.waitForLoadDOMContent()
+        await this.web.isElementVisible(resultsPage.searchProductValidationMessage, "xpath");
     }
 
-    // verify the cookies popup page logo's are displayed
+    async verifyItemCheckedAndAddedToCompareTray(noOfMobiles:number[]) {
+        for (let index = 0; index < noOfMobiles.length; index++) {
+            await this.web.clickOnNthElement(resultsPage.addToCompareCheckbox, 'xpath', noOfMobiles[index])            
+            await this.web.hoverElement(resultsPage.compareTray, 'xpath')
+        }
+        await this.web.waitForTimeout(10000)
+    }
+
+    /* // verify the cookies popup page logo's are displayed
     async verifyCookiesPopupLogosIsDisplayed() {
         await this.web.isElementVisible(
             cookiesPage.cookiesCreatioLogo,
@@ -119,5 +129,5 @@ export class CookiesPageSteps {
     // verfy cookies poopup closed
     async verifyCookiesPopupClosed() {
         await this.web.isElementHidden(cookiesPage.cookiesHeader, "xpath");
-    }
+    } */
 }

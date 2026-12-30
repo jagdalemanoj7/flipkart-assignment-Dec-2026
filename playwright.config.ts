@@ -5,7 +5,7 @@ export default defineConfig({
   fullyParallel: true,
   reporter: "html",
   use: {
-    trace: "retain-on-failure",
+    trace: "on",
   },
     /* Configure projects for major browsers */
   projects: [

@@ -1,0 +1,5 @@
+{
+    "searchProductValidationMessage": "span._Omnvo",
+    "addToCompareCheckbox":"//label[contains(@class, 'fU6cHR')]/preceding-sibling::span",
+    "compareTray":"//a[contains(@href, '=compare_product')]"
+}
