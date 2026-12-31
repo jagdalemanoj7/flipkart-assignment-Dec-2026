@@ -6,6 +6,7 @@ export default defineConfig({
   reporter: "html",
   use: {
     trace: "on",
+    video: "off"
   },
     /* Configure projects for major browsers */
   projects: [

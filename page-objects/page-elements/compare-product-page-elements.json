@@ -1,0 +1,4 @@
+{
+    "compareHeader":"(//div[contains(text(),'Compare')])[1]",
+    "productNameInCompareTray": "//a[contains(@class, '_vlotY')]"
+}

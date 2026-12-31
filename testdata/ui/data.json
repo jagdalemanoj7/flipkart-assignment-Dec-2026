@@ -3,7 +3,10 @@
         "searchText": "mobile",
         "searchEnter": "Enter",
         "searchValidationMessage": "Showing 1 – 24 of 8,363 results for",
-        "noOfMobiles":[9, 10]
+        "noOfMobiles":[9, 10],
+        "goBackKey":"Alt+ArrowLeft",
+        "noOfMobile": 9,
+        "cartLabel":"Go to cart"
         
     },
     "Verify login functionality with valid credentials":{

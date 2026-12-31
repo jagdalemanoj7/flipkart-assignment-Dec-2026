@@ -1,0 +1,7 @@
+{
+    "productTitle":"h1",
+    "moreLink":"//h1//*[normalize-space()='more']",
+    "addToCartButton":"//div[contains(text(), 'Add to cart')]",
+    "goToCartButton":"//div[contains(text(),'Go to cart')]",
+    "priceOfProductOnProductDescLabel":"//div[contains(@class, 'v1zwn21n v1zwn20 _1psv1zeb9 _1psv1ze0')]"
+}

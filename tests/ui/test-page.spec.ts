@@ -2,23 +2,27 @@ import { test, TestInfo } from "@playwright/test";
 import { ResultsPageSteps } from "../../page-objects/page-steps/results-page-steps.ts";
 import { HomePageSteps } from "../../page-objects/page-steps/home-page-steps.ts";
 import { LoginPageSteps } from "../../page-objects/page-steps/login-page-steps.ts";
-import { SigninPageSteps } from "../../page-objects/page-steps/signin-page-steps.ts";
+import { CompareProductPageSteps } from "../../page-objects/page-steps/compare-product-page-steps.ts";
+import { ProductDescriptionPageSteps } from "../../page-objects/page-steps/product-description-page-steps.ts";
+
 import data from "../../testdata/ui/data.json" with { type: "json" };
 
-let resultsPageSteps: ResultsPageSteps;
+let resultsPage: ResultsPageSteps;
 let loginPage: LoginPageSteps;
 let homePage: HomePageSteps;
-let signinPage: SigninPageSteps;
+let compareProductPage: CompareProductPageSteps;
+let productDescriptionPage: ProductDescriptionPageSteps
 let testData: any;
 let testInfo: TestInfo;
 
 test.describe("Login Page Feature Test", () => {
     // Before each test, initialize the page objects and launch the application.
     test.beforeEach(async ({ page }) => {
-        resultsPageSteps = new ResultsPageSteps(page);
+        resultsPage = new ResultsPageSteps(page);
         loginPage = new LoginPageSteps(page);
-        signinPage = new SigninPageSteps(page);
+        compareProductPage = new CompareProductPageSteps(page);
         homePage = new HomePageSteps(page);
+        productDescriptionPage = new ProductDescriptionPageSteps(page)
         await loginPage.launchApplication();
     });
 
@@ -31,9 +35,25 @@ test.describe("Login Page Feature Test", () => {
             testData["searchValidationMessage"],
             testData["searchValidationMessage"],
         );
-        await resultsPageSteps.verifyItemCheckedAndAddedToCompareTray(
+        await resultsPage.verifyItemChecked(
             testData["noOfMobiles"],
+            testData["goBackKey"],
         );
+
+        await compareProductPage.verifyAddedToCompareTray(
+            testData["noOfMobiles"],
+            testData["goBackKey"],
+            resultsPage.comparedItemNames,
+        );
+
+        const productPage = await resultsPage.verifyClickOnSpecificItem(testData["noOfMobile"]);
+        productDescriptionPage = new ProductDescriptionPageSteps(productPage);
+
+        await productDescriptionPage.verifyProductDescriptionPageIsDisplayed(resultsPage.itemName);
+
+        await productDescriptionPage.clickOnAddToCart()
+
+        await productDescriptionPage.verifyGoToCartLableAndClicked(testData["cartLabel"])
     });
 
     /*  // Verify login functionality with valid credentials.

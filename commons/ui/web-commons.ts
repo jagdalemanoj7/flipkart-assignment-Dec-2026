@@ -70,8 +70,40 @@ export class WebCommons {
         role?: any,
     ): Promise<void> {
         const element = await this.element(locator, locatorType, role);
-        await this.scrollToElement(locator, locatorType, role);
-        await expect(element).toBeVisible({ timeout: 100000 });
+        // await this.scrollToElement(locator, locatorType, role);
+        await expect(element).toBeVisible({ timeout: 10000 });
+    }
+
+    // Check if an element is visible and get boolean value
+    async issElementVisible(
+        locator: string,
+        locatorType: string,
+        role?: any,
+        timeout: number = 5000,
+    ): Promise<boolean> {
+        const element = await this.element(locator, locatorType, role);
+        try {
+            await element.first().waitFor({ state: "visible", timeout });
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
+    // Click an optional element if visible, retrying until it is hidden (handles late JS hydration)
+    async clickUntilHidden(
+        locator: string,
+        locatorType: string,
+        role?: any,
+        timeout: number = 10000,
+    ): Promise<void> {
+        const element = await this.element(locator, locatorType, role);
+        await expect(async () => {
+            if (await element.isVisible()) {
+                await element.click();
+            }
+            await expect(element).toBeHidden({ timeout: 500 });
+        }).toPass({ timeout, intervals: [300, 500, 500, 1000] });
     }
     
     // Click to element
@@ -81,8 +113,21 @@ export class WebCommons {
         role?: any,
     ): Promise<void> {
         const element = await this.element(locator, locatorType, role);
-        await this.scrollToElement(locator, locatorType, role);
+        // await this.scrollToElement(locator, locatorType, role);
         await element.click();
+    }
+
+    // Click to element
+    async clickWithFilter(
+        locator: string,
+        locatorType: string,
+        filterText: string,
+        role?: any,
+    ): Promise<void> {
+        const element = await this.element(locator, locatorType, role);
+        // await this.scrollToElement(locator, locatorType, role);
+        await element.filter({hasText: filterText}).click()
+        // await element.click();
     }
 
     // Scroll to specified nth element
@@ -105,7 +150,7 @@ export class WebCommons {
     ): Promise<void> {
         const element = await this.element(locator, locatorType, role);
         // await this.scrollToNthElement(locator, locatorType, index, role);
-        await element.nth(index).click();
+        await element.nth(index).click({timeout: 20000});
     } 
 
     // Double Click
@@ -137,7 +182,7 @@ export class WebCommons {
         role?: any,
     ): Promise<void> {
         const element = await this.element(locator, locatorType, role);
-        await this.scrollToElement(locator, locatorType, role);
+        // await this.scrollToElement(locator, locatorType, role);
         await element.hover();
     }
 
@@ -186,6 +231,17 @@ export class WebCommons {
         return await element.inputValue();
     }
 
+    // get the text content from a filtered element
+    async getFilteredText(
+        locator: string,
+        locatorType: string,
+        filterText: string,
+        role?: any,
+    ): Promise<string> {
+        const element = (await this.element(locator, locatorType, role)).filter({ hasText: filterText });
+        return (await element.textContent())?.trim() ?? "";
+    }
+
     // Press key on an element
     async pressKey(
         locator: string,
@@ -196,6 +252,18 @@ export class WebCommons {
         const element = await this.element(locator, locatorType, role);
         await this.scrollToElement(locator, locatorType, role);
         await element.press(key);
+    }
+
+    // Keyboard press
+    async keyboardKeyPress(
+        keys:string
+    ){
+        await this.page.keyboard.press(keys)
+    }
+
+    // page go back
+    async pageGoBack(){
+        await this.page.goBack()
     }
 
     // Select option from dropdown
@@ -257,16 +325,50 @@ export class WebCommons {
         await element.setInputFiles(filePath);
     }
 
+    // fetch element count
+    async fetchElementCount(
+        locator: string,
+        locatorType: string,
+        role?: any,
+    ): Promise<number>{
+        return (await this.element(locator, locatorType, role)).count()
+    }
+
     // Verify element having text value
     async verifyElementText(
+        locator: string,
+        locatorType: string,
+        index: number,
+        expectedText: string,
+        role?: any,
+    ) {
+        // await (await this.element(locator, locatorType, role)).nth(index).waitFor({state: 'visible', timeout: 4000 })
+        const element = await ((await this.element(locator, locatorType, role)).nth(index))
+        await expect(element).toHaveText(expectedText);
+    }    
+
+    // Verify element contains expected text value
+    async verifyElementContainsText(
         locator: string,
         locatorType: string,
         expectedText: string,
         role?: any,
     ) {
         const element = await this.element(locator, locatorType, role);
-        await expect(element).toHaveText(expectedText);
-    }    
+        await expect(element).toContainText(expectedText);
+    }
+
+    // Verify filtered element contains expected text value
+    async verifyElementTextFilter(
+        locator: string,
+        locatorType: string,
+        filterText: string,
+        expectedText: string,
+        role?: any,
+    ) {
+        const element = (await this.element(locator, locatorType, role)).filter({ hasText: filterText });
+        await expect(element).toContainText(expectedText);
+    } 
 
     // Check if an element is enabled
     async isElementEnabled(

@@ -1,4 +1,4 @@
-import { Page } from "@playwright/test";
+import { expect, Page } from "@playwright/test";
 import resultsPage from "../page-elements/results-page-elements.json" with { type: "json" };
 import { WebCommons } from "../../commons/ui/web-commons.ts";
 
@@ -6,26 +6,70 @@ import { WebCommons } from "../../commons/ui/web-commons.ts";
 export class ResultsPageSteps {
     page: Page;
     web: WebCommons;
+    itemName: string = '';
+    comparedItemNames: string[] = [];
 
     constructor(page: Page) {
         this.page = page;
         this.web = new WebCommons(this.page);
+        this.itemName = '';
+        this.comparedItemNames = [];
     }
 
     // Method to verify results page is displayed
     async verifyResultsPageIsDisplayed() {
-        await this.web.waitForLoadPage()
-        await this.web.waitForLoadDOMContent()
-        await this.web.isElementVisible(resultsPage.searchProductValidationMessage, "xpath");
+        await this.web.isElementVisible(
+            resultsPage.searchProductValidationMessage,
+            "xpath",
+        );
+        await this.web.waitForLoadPage();
+        await this.web.waitForLoadDOMContent();
     }
 
-    async verifyItemCheckedAndAddedToCompareTray(noOfMobiles:number[]) {
+    // click on Items checkbox and confirm each checkbox is actually checked
+    async verifyItemChecked(noOfMobiles: number[], keys: string) {
+        await this.verifyResultsPageIsDisplayed();
+        this.comparedItemNames = [];
+
         for (let index = 0; index < noOfMobiles.length; index++) {
-            await this.web.clickOnNthElement(resultsPage.addToCompareCheckbox, 'xpath', noOfMobiles[index])            
-            await this.web.hoverElement(resultsPage.compareTray, 'xpath')
+            const mobileIndex = noOfMobiles[index]!;
+            const checkboxSpan = (await this.web.element(resultsPage.addToCompareCheckbox, "xpath")).nth(mobileIndex);
+            const checkboxInput = (await this.web.element(resultsPage.addToCompareCheckboxInput, "xpath")).nth(mobileIndex);
+            const productName = (await this.web.getElementText(resultsPage.productName, "xpath", mobileIndex))?.trim() ?? "";
+
+            await checkboxSpan.scrollIntoViewIfNeeded();
+            await expect(async () => {
+                if (!(await checkboxInput.isChecked())) {
+                    await checkboxSpan.click();
+                }
+                await expect(checkboxInput).toBeChecked({ timeout: 1000 });
+            }).toPass({ timeout: 10000, intervals: [300, 500, 500, 1000] });
+
+            this.comparedItemNames.push(productName);
         }
-        await this.web.waitForTimeout(10000)
     }
+
+    // click on specific element and return the newly opened product description page
+    async verifyClickOnSpecificItem(noOfMobile: number): Promise<Page> {
+        await this.web.waitForLoadPage();
+        await this.web.waitForLoadDOMContent();
+        this.itemName = (await this.web.getElementText(resultsPage.productName, "xpath", noOfMobile))?.trim() ?? "";
+        // console.log(`Product Name on Result Page : ${this.itemName}`);
+        const [newPage] = await Promise.all([
+            this.page.context().waitForEvent("page"),
+            this.web.clickOnNthElement(
+                resultsPage.productName,
+                "xpath",
+                noOfMobile,
+            ),
+        ]);
+        await newPage.waitForLoadState("domcontentloaded");
+        return newPage;
+    }
+
+    
+
+
 
     /* // verify the cookies popup page logo's are displayed
     async verifyCookiesPopupLogosIsDisplayed() {

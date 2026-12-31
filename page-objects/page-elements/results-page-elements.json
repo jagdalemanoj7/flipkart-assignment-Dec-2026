@@ -1,5 +1,9 @@
 {
     "searchProductValidationMessage": "span._Omnvo",
-    "addToCompareCheckbox":"//label[contains(@class, 'fU6cHR')]/preceding-sibling::span",
-    "compareTray":"//a[contains(@href, '=compare_product')]"
+    "addToCompareCheckbox": "//span[contains(text(), 'Add to Compare')]",
+    "addToCompareCheckboxInput": "//span[contains(text(), 'Add to Compare')]/ancestor::div[1]//input[@type='checkbox']",
+    "compareTray": "//span[contains(text(), 'COMPARE')]",
+    "nottray":"//a[contains(@href, '=compare_product')]",
+    "productName": "//div[contains(@class, 'RG5Slk')]"
+
 }
