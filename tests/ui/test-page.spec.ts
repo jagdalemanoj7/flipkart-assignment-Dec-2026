@@ -4,7 +4,7 @@ import { HomePageSteps } from "../../page-objects/page-steps/home-page-steps.ts"
 import { LoginPageSteps } from "../../page-objects/page-steps/login-page-steps.ts";
 import { CompareProductPageSteps } from "../../page-objects/page-steps/compare-product-page-steps.ts";
 import { ProductDescriptionPageSteps } from "../../page-objects/page-steps/product-description-page-steps.ts";
-
+import { ViewCartPageSteps } from "../../page-objects/page-steps/view-cart-page-steps.ts"
 import data from "../../testdata/ui/data.json" with { type: "json" };
 
 let resultsPage: ResultsPageSteps;
@@ -12,6 +12,7 @@ let loginPage: LoginPageSteps;
 let homePage: HomePageSteps;
 let compareProductPage: CompareProductPageSteps;
 let productDescriptionPage: ProductDescriptionPageSteps
+let viewCartPage: ViewCartPageSteps
 let testData: any;
 let testInfo: TestInfo;
 
@@ -23,6 +24,7 @@ test.describe("Login Page Feature Test", () => {
         compareProductPage = new CompareProductPageSteps(page);
         homePage = new HomePageSteps(page);
         productDescriptionPage = new ProductDescriptionPageSteps(page)
+        viewCartPage = new ViewCartPageSteps(page)
         await loginPage.launchApplication();
     });
 
@@ -51,9 +53,16 @@ test.describe("Login Page Feature Test", () => {
 
         await productDescriptionPage.verifyProductDescriptionPageIsDisplayed(resultsPage.itemName);
 
-        await productDescriptionPage.clickOnAddToCart()
-
-        await productDescriptionPage.verifyGoToCartLableAndClicked(testData["cartLabel"])
+        await productDescriptionPage.addToCartAndOpenCart(
+            testData["cartLabel"],
+            resultsPage.itemName,
+        );
+        viewCartPage = new ViewCartPageSteps(productPage);
+        await viewCartPage.verifyItemAndTotalAmountInCart(
+            resultsPage.itemName,
+            resultsPage.itemPrice,
+        );
+        await viewCartPage.increaseProductQuantity(resultsPage.itemName);
     });
 
     /*  // Verify login functionality with valid credentials.

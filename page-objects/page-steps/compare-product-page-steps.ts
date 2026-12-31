@@ -40,34 +40,4 @@ export class CompareProductPageSteps {
         await this.web.pageGoBack();
     }
 
-    /* // validate user is on signin page
-    async validateSignInPage() {
-        await this.web.isElementVisible(signinPage.loginPageImage, "xpath");
-        await this.web.isElementVisible(signinPage.loginPageTitle, "xpath");
-        await this.web.isElementVisible(signinPage.loginPageSubTitle, "xpath");
-    }
-
-    // provide email address
-    async provideUsername(username: string) {
-        await this.web.enterText(
-            signinPage.textboxUsername,
-            "getByPlaceholder",
-            username,
-        );
-    }
-
-    // click on email address continue button
-    async clickOnContinue() {
-        await this.web.click(signinPage.buttonContinue, "xpath");
-    }
-
-    // provide password
-    async providePassword(password: string) {
-        await this.web.enterText(signinPage.textboxPassword, "xpath", password);
-    }
-
-    // validate error message
-    async validateSignInErrorMessage() {
-        await this.web.isElementVisible(signinPage.errorMsg, "xpath");
-    } */
 }

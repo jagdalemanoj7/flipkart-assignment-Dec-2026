@@ -7,12 +7,14 @@ export class ResultsPageSteps {
     page: Page;
     web: WebCommons;
     itemName: string = '';
+    itemPrice: string = '';
     comparedItemNames: string[] = [];
 
     constructor(page: Page) {
         this.page = page;
         this.web = new WebCommons(this.page);
         this.itemName = '';
+        this.itemPrice = '';
         this.comparedItemNames = [];
     }
 
@@ -54,6 +56,7 @@ export class ResultsPageSteps {
         await this.web.waitForLoadPage();
         await this.web.waitForLoadDOMContent();
         this.itemName = (await this.web.getElementText(resultsPage.productName, "xpath", noOfMobile))?.trim() ?? "";
+        this.itemPrice = await this.getProductPrice(noOfMobile);
         // console.log(`Product Name on Result Page : ${this.itemName}`);
         const [newPage] = await Promise.all([
             this.page.context().waitForEvent("page"),
@@ -65,6 +68,46 @@ export class ResultsPageSteps {
         ]);
         await newPage.waitForLoadState("domcontentloaded");
         return newPage;
+    }
+
+    private async getProductPrice(productIndex: number): Promise<string> {
+        const productName = (await this.web.element(
+            resultsPage.productName,
+            "xpath",
+        )).nth(productIndex);
+        const productCard = await this.web.element(
+            "xpath=ancestor::a[1]",
+            "xpath",
+            undefined,
+            {},
+            productName,
+        );
+        const priceElement = await this.web.element(
+            resultsPage.productPrice,
+            "xpath",
+            undefined,
+            {},
+            productCard,
+        );
+        const priceCandidates = await priceElement.evaluateAll((elements) =>
+            elements.map((element) => ({
+                text: element.textContent?.trim() ?? "",
+                isStruckThrough: getComputedStyle(element).textDecorationLine.includes(
+                    "line-through",
+                ),
+            })),
+        );
+        const priceText =
+            priceCandidates.find((candidate) => !candidate.isStruckThrough)?.text ??
+            priceCandidates[0]?.text ??
+            "";
+        const price = priceText.match(/₹\s*[\d,]+/)?.[0];
+        if (!price) {
+            throw new Error(
+                `Could not read the selected product's price from the search result: "${priceText}".`,
+            );
+        }
+        return price.replace(/\s+/g, "");
     }
 
     

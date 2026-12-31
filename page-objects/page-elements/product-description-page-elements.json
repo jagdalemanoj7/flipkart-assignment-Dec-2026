@@ -1,7 +1,7 @@
 {
     "productTitle":"h1",
     "moreLink":"//h1//*[normalize-space()='more']",
-    "addToCartButton":"//div[contains(text(), 'Add to cart')]",
-    "goToCartButton":"//div[contains(text(),'Go to cart')]",
+    "addToCartIconButton":"button[aria-label*='add to cart' i], button[title*='add to cart' i], [role='button'][aria-label*='add to cart' i], [role='button'][title*='add to cart' i]",
+    "addToCartIconXPath":"//div[contains(@class, '_1psv1zeb9 _1psv1ze0 _1o6mltlk4')]/preceding-sibling::div[contains(@class,'_1psv1zeb9 _1psv1ze0 _1o6mltlk4 _1o6mltlgv _1o6mltlbu _1o6mltl1s _1o6mltl6t')]/div",
     "priceOfProductOnProductDescLabel":"//div[contains(@class, 'v1zwn21n v1zwn20 _1psv1zeb9 _1psv1ze0')]"
 }

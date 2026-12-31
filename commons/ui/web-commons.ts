@@ -10,48 +10,53 @@ export class WebCommons {
 
     // Common method to generate WebElement from the locator
     async element(
-        locator: string,
+        locator: string | RegExp,
         locatorType: string,
-        role?: any,
+        role?: Parameters<Page["getByRole"]>[0],
+        options: { exact?: boolean } = {},
+        scope: Page | Locator = this.page,
     ): Promise<Locator> {
         switch (locatorType) {
             case "xpath":
-                return this.page.locator(locator);
-                break;
+            case "css":
+                if (typeof locator !== "string") {
+                    throw new Error(`${locatorType} locators must be strings.`);
+                }
+                return scope.locator(locator);
             case "getByText":
-                return this.page.getByText(locator);
-                break;
+                return scope.getByText(locator, { exact: options.exact });
             case "getByLabel":
-                return this.page.getByLabel(locator);
-                break;
+                return scope.getByLabel(locator);
             case "getByPlaceholder":
-                return this.page.getByPlaceholder(locator);
-                break;
+                return scope.getByPlaceholder(locator);
             case "getByAltText":
-                return this.page.getByAltText(locator);
-                break;
+                return scope.getByAltText(locator);
             case "getByTitle":
-                return this.page.getByTitle(locator);
-                break;
+                return scope.getByTitle(locator);
             case "getByTestId":
-                return this.page.getByTestId(locator);
-                break;
+                if (typeof locator !== "string") {
+                    throw new Error("getByTestId locators must be strings.");
+                }
+                return scope.getByTestId(locator);
             case "getByRole":
-                return this.page.getByRole(role, { name: locator });
-                break;
+                if (!role) {
+                    throw new Error("getByRole requires an ARIA role.");
+                }
+                return scope.getByRole(role, {
+                    name: locator,
+                    exact: options.exact,
+                });
 
             default:
                 throw new Error(`Invalid locator Type: ${locatorType}`);
         }
     }
 
-    // Common method to launch the application
     async launchApplication(url: string, title: string): Promise<void> {
         await this.page.goto(url);
-        if (title) await expect(this.page).toHaveTitle(title);
+        await this.page.waitForURL(url);
+        await expect(this.page).toHaveTitle(title);
     }
-
-    // 
 
     // Scroll to specified element
     async scrollToElement(
@@ -299,6 +304,18 @@ export class WebCommons {
         const element = await this.element(locator, locatorType, role);
         await this.scrollToElement(locator, locatorType, role);
         return await element.innerText();
+    }
+
+    // get the text from filtered element using innerText() method
+    async getFilteredElementInnerText(
+        locator: string,
+        locatorType: string,
+        filterText: string,
+        role?: any,
+    ): Promise<string | null> {
+        const element = await (await this.element(locator, locatorType, role)).filter({hasText: filterText});
+        // await this.scrollToElement(locator, locatorType, role);
+        return await (await element.innerText()).trim();
     }
 
     // Get element attribute
