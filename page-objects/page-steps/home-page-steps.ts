@@ -1,19 +1,14 @@
-import { Page } from "@playwright/test";
-import { WebCommons } from "../../commons/ui/web-commons.ts";
+import { BasePageSteps } from "./base-page-steps.ts";
 import homePage from "../page-elements/home-page-elements.json" with { type: "json" };
 
-export class HomePageSteps {
-    page: Page;
-    web: WebCommons;
-
-    constructor(page: Page) {
-        this.page = page;
-        this.web = new WebCommons(this.page);
+export class HomePageSteps extends BasePageSteps {
+    protected override getPageReadyLocator(): string {
+        return homePage.flipkartLogo;
     }
 
     // Method to verify home page is displayed or not
     async verifyHomePageIsDisplayed(): Promise<void> {
-        await this.web.isElementVisible(homePage.flipkartLogo, "xpath");
+        await this.verifyPageIsReady();
         // await this.web.isElementVisible(homePage.travelLink, "xpath");
         // await this.web.isElementVisible(
         //     homePage.deliveryAddressRightArrow,

@@ -1,22 +1,24 @@
 import { expect, Page, test } from "@playwright/test";
 import { ProductDescriptionPageSteps } from "../../page-objects/page-steps/product-description-page-steps.ts";
 import { ViewCartPageSteps } from "../../page-objects/page-steps/view-cart-page-steps.ts";
+import data from "../../testdata/ui/data.json" with { type: "json" };
 
-const productName = "Sample phone";
-const productPrice = "₹1,234";
-const protectionFee = "₹129";
-const cartTotal = "₹1,363";
+const cartFlowData = data["Product cart flow"];
 
-async function openMockProductPage(page: Page, productMarkup: string): Promise<void> {
+async function openMockProductPage(
+    page: Page,
+    productMarkup: string,
+): Promise<void> {
     await page.route("http://cart-flow.test/**", async (route) => {
         const path = new URL(route.request().url()).pathname;
         if (path === "/viewcart") {
             await route.fulfill({
                 contentType: "text/html; charset=utf-8",
                 body: `<main>
+                    <a href="/viewcart" aria-label="Cart">Cart</a>
                     <div id="product"></div>
-                    <div><span>Protect Promise Fee</span><span>${protectionFee}</span></div>
-                    <div><span>Total Amount</span><span>${cartTotal}</span></div>
+                    <div><span>Protect Promise Fee</span><span>${cartFlowData.protectionFee}</span></div>
+                    <div><span>Total Amount</span><span>${cartFlowData.cartTotal}</span></div>
                     <div id="quantity"><span>Qty: 1</span></div>
                     <div id="quantity-options" hidden>
                         <div>1</div>
@@ -27,7 +29,7 @@ async function openMockProductPage(page: Page, productMarkup: string): Promise<v
                     <script>
                         if (sessionStorage.getItem("cart-added") === "yes") {
                             document.querySelector("#product").innerHTML =
-                                "<span>${productName}</span><span>${productPrice}</span>";
+                                "<span>${cartFlowData.productName}</span><span>${cartFlowData.productPrice}</span>";
                         }
                         const quantity = document.querySelector("#quantity");
                         const quantityOptions = document.querySelector("#quantity-options");
@@ -39,7 +41,7 @@ async function openMockProductPage(page: Page, productMarkup: string): Promise<v
                             quantityOptions.hidden = true;
                             const confirmation = document.createElement("div");
                             confirmation.textContent =
-                                "You've changed ${productName} quantity to 2";
+                                "You've changed ${cartFlowData.productName} quantity to 2";
                             document.body.append(confirmation);
                         });
                         document.querySelector("#remove").addEventListener("click", () => {
@@ -68,11 +70,13 @@ async function openMockProductPage(page: Page, productMarkup: string): Promise<v
 }
 
 test.describe("Product cart CTA variants", () => {
-    test("adds through the text button and follows Go to cart", async ({ page }) => {
+    test("adds through the text button and follows Go to cart", async ({
+        page,
+    }) => {
         await openMockProductPage(
             page,
             `<main>
-                <h1>${productName}</h1>
+                <h1>${cartFlowData.productName}</h1>
                 <a href="/viewcart" aria-label="Cart">Cart</a>
                 <div id="actions">
                     <div><button id="add">Add to cart</button></div>
@@ -91,15 +95,22 @@ test.describe("Product cart CTA variants", () => {
         );
 
         const productPage = new ProductDescriptionPageSteps(page);
-        await productPage.addToCartAndOpenCart("Go to cart", productName);
-        await new ViewCartPageSteps(page).verifyItemAndTotalAmountInCart(
-            productName,
-            productPrice,
+        await productPage.addToCartAndOpenCart(
+            "Go to cart",
+            cartFlowData.productName,
         );
-        await new ViewCartPageSteps(page).increaseProductQuantity(productName);
+        await new ViewCartPageSteps(page).verifyItemAndTotalAmountInCart(
+            cartFlowData.productName,
+            cartFlowData.productPrice,
+        );
+        await new ViewCartPageSteps(page).increaseProductQuantity(
+            cartFlowData.productName,
+        );
     });
 
-    test("adds through the icon button and opens the header cart", async ({ page }) => {
+    test("adds through the icon button and opens the header cart", async ({
+        page,
+    }) => {
         await openMockProductPage(
             page,
             `<main>
@@ -119,20 +130,25 @@ test.describe("Product cart CTA variants", () => {
         );
 
         const productPage = new ProductDescriptionPageSteps(page);
-        await productPage.addToCartAndOpenCart("Go to cart", productName);
+        await productPage.addToCartAndOpenCart(
+            "Go to cart",
+            cartFlowData.productName,
+        );
         await new ViewCartPageSteps(page).verifyItemAndTotalAmountInCart(
-            productName,
-            productPrice,
+            cartFlowData.productName,
+            cartFlowData.productPrice,
         );
         await new ViewCartPageSteps(page).removeItemFromCart();
         await new ViewCartPageSteps(page).verifyEmptyCartScreen();
     });
 
-    test("retries after a network error and stops once the item is in cart", async ({ page }) => {
+    test("retries after a network error and stops once the item is in cart", async ({
+        page,
+    }) => {
         await openMockProductPage(
             page,
             `<main>
-                <h1>${productName}</h1>
+                <h1>${cartFlowData.productName}</h1>
                 <a href="/viewcart" aria-label="Cart">Cart</a>
                 <div id="actions">
                     <div><button id="add">Add to cart</button></div>
@@ -159,11 +175,16 @@ test.describe("Product cart CTA variants", () => {
         );
 
         const productPage = new ProductDescriptionPageSteps(page);
-        await productPage.addToCartAndOpenCart("Go to cart", productName);
-        await new ViewCartPageSteps(page).verifyItemAndTotalAmountInCart(
-            productName,
-            productPrice,
+        await productPage.addToCartAndOpenCart(
+            "Go to cart",
+            cartFlowData.productName,
         );
-        expect(await page.evaluate(() => sessionStorage.getItem("add-attempts"))).toBe("2");
+        await new ViewCartPageSteps(page).verifyItemAndTotalAmountInCart(
+            cartFlowData.productName,
+            cartFlowData.productPrice,
+        );
+        expect(
+            await page.evaluate(() => sessionStorage.getItem("add-attempts")),
+        ).toBe("2");
     });
 });

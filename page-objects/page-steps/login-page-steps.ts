@@ -1,22 +1,17 @@
-import { Page } from "@playwright/test";
 import loginPage from "../page-elements/login-page-elements.json" with { type: "json" };
-import { WebCommons } from "../../commons/ui/web-commons.ts";
+import { BasePageSteps } from "./base-page-steps.ts";
 import config from "../../config/config.json" with { type: "json" };
 
 // This class will contain all the common methods or step definitions related to the login page of the application.
-export class LoginPageSteps {
-    page: Page;
-    web: WebCommons;
-
-    // Constructor to initialize the page and web commons
-    constructor(page: Page) {
-        this.page = page;
-        this.web = new WebCommons(this.page);
+export class LoginPageSteps extends BasePageSteps {
+    protected override getPageReadyLocator(): string {
+        return loginPage.closeIcon;
     }
 
     // Method to launch the application
     async launchApplication(): Promise<void> {
         await this.web.launchApplication(config.app.url, config.app.title);
+        await this.verifyPageIsReady();
         // await this.web.
     }
 

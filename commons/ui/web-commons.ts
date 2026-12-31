@@ -1,7 +1,7 @@
 import { Page, Locator, expect } from "@playwright/test";
 
 export class WebCommons {
-    page: Page;
+    private readonly page: Page;
 
     // Constructor to initialize the page
     constructor(page: Page) {
@@ -9,7 +9,7 @@ export class WebCommons {
     }
 
     // Common method to generate WebElement from the locator
-    async element(
+    async findElement(
         locator: string | RegExp,
         locatorType: string,
         role?: Parameters<Page["getByRole"]>[0],
@@ -64,7 +64,7 @@ export class WebCommons {
         locatorType: string,
         role?: any,
     ): Promise<void> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         await element.scrollIntoViewIfNeeded({ timeout: 50000 });
     }
 
@@ -74,7 +74,7 @@ export class WebCommons {
         locatorType: string,
         role?: any,
     ): Promise<void> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         // await this.scrollToElement(locator, locatorType, role);
         await expect(element).toBeVisible({ timeout: 10000 });
     }
@@ -86,7 +86,7 @@ export class WebCommons {
         role?: any,
         timeout: number = 5000,
     ): Promise<boolean> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         try {
             await element.first().waitFor({ state: "visible", timeout });
             return true;
@@ -102,7 +102,7 @@ export class WebCommons {
         role?: any,
         timeout: number = 10000,
     ): Promise<void> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         await expect(async () => {
             if (await element.isVisible()) {
                 await element.click();
@@ -117,7 +117,7 @@ export class WebCommons {
         locatorType: string,
         role?: any,
     ): Promise<void> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         // await this.scrollToElement(locator, locatorType, role);
         await element.click();
     }
@@ -129,7 +129,7 @@ export class WebCommons {
         filterText: string,
         role?: any,
     ): Promise<void> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         // await this.scrollToElement(locator, locatorType, role);
         await element.filter({hasText: filterText}).click()
         // await element.click();
@@ -142,7 +142,7 @@ export class WebCommons {
         index: number,
         role?: any,
     ): Promise<void> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         await element.nth(index).scrollIntoViewIfNeeded({ timeout: 50000 });
     }
 
@@ -153,7 +153,7 @@ export class WebCommons {
         index: number,
         role?: any,
     ): Promise<void> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         // await this.scrollToNthElement(locator, locatorType, index, role);
         await element.nth(index).click({timeout: 20000});
     } 
@@ -164,7 +164,7 @@ export class WebCommons {
         locatorType: string,
         role?: any,
     ): Promise<void> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         await this.scrollToElement(locator, locatorType, role);
         await element.dblclick();
     }
@@ -175,7 +175,7 @@ export class WebCommons {
         locatorType: string,
         role?: any,
     ): Promise<void> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         await this.scrollToElement(locator, locatorType, role);
         await element.click({ button: "right" });
     }
@@ -186,7 +186,7 @@ export class WebCommons {
         locatorType: string,
         role?: any,
     ): Promise<void> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         // await this.scrollToElement(locator, locatorType, role);
         await element.hover();
     }
@@ -197,7 +197,7 @@ export class WebCommons {
         locatorType: string,
         role?: any,
     ): Promise<void> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         await this.scrollToElement(locator, locatorType, role);
         await element.click({ force: true });
     }
@@ -208,7 +208,7 @@ export class WebCommons {
         locatorType: string,
         role?: any,
     ): Promise<void> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         await this.scrollToElement(locator, locatorType, role);
         await element.clear();
     }
@@ -220,7 +220,7 @@ export class WebCommons {
         text: string,
         role?: any,
     ): Promise<void> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         await this.scrollToElement(locator, locatorType, role);
         await element.fill(text);
     }
@@ -231,7 +231,7 @@ export class WebCommons {
         locatorType: string,
         role?: any,
     ): Promise<string> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         await this.scrollToElement(locator, locatorType, role);
         return await element.inputValue();
     }
@@ -243,7 +243,7 @@ export class WebCommons {
         filterText: string,
         role?: any,
     ): Promise<string> {
-        const element = (await this.element(locator, locatorType, role)).filter({ hasText: filterText });
+        const element = (await this.findElement(locator, locatorType, role)).filter({ hasText: filterText });
         return (await element.textContent())?.trim() ?? "";
     }
 
@@ -254,7 +254,7 @@ export class WebCommons {
         key: string,
         role?: any,
     ): Promise<void> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         await this.scrollToElement(locator, locatorType, role);
         await element.press(key);
     }
@@ -278,7 +278,7 @@ export class WebCommons {
         option: string,
         role?: any,
     ): Promise<void> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         await this.scrollToElement(locator, locatorType, role);
         await element.selectOption(option);
     }
@@ -290,7 +290,7 @@ export class WebCommons {
         index: number,
         role?: any,
     ): Promise<string | null> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         // await this.scrollToElement(locator, locatorType, role);
         return await element.nth(index).textContent();
     }
@@ -301,7 +301,7 @@ export class WebCommons {
         locatorType: string,
         role?: any,
     ): Promise<string | null> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         await this.scrollToElement(locator, locatorType, role);
         return await element.innerText();
     }
@@ -313,7 +313,7 @@ export class WebCommons {
         filterText: string,
         role?: any,
     ): Promise<string | null> {
-        const element = await (await this.element(locator, locatorType, role)).filter({hasText: filterText});
+        const element = await (await this.findElement(locator, locatorType, role)).filter({hasText: filterText});
         // await this.scrollToElement(locator, locatorType, role);
         return await (await element.innerText()).trim();
     }
@@ -325,7 +325,7 @@ export class WebCommons {
         attribute: string,
         role?: any,
     ): Promise<string | null> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         await this.scrollToElement(locator, locatorType, role);
         return await element.getAttribute(attribute);
     }
@@ -337,7 +337,7 @@ export class WebCommons {
         filePath: string,
         role?: any,
     ): Promise<void> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         await this.scrollToElement(locator, locatorType, role);
         await element.setInputFiles(filePath);
     }
@@ -348,7 +348,7 @@ export class WebCommons {
         locatorType: string,
         role?: any,
     ): Promise<number>{
-        return (await this.element(locator, locatorType, role)).count()
+        return (await this.findElement(locator, locatorType, role)).count()
     }
 
     // Verify element having text value
@@ -359,8 +359,8 @@ export class WebCommons {
         expectedText: string,
         role?: any,
     ) {
-        // await (await this.element(locator, locatorType, role)).nth(index).waitFor({state: 'visible', timeout: 4000 })
-        const element = await ((await this.element(locator, locatorType, role)).nth(index))
+        // await (await this.findElement(locator, locatorType, role)).nth(index).waitFor({state: 'visible', timeout: 4000 })
+        const element = await ((await this.findElement(locator, locatorType, role)).nth(index))
         await expect(element).toHaveText(expectedText);
     }    
 
@@ -371,7 +371,7 @@ export class WebCommons {
         expectedText: string,
         role?: any,
     ) {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         await expect(element).toContainText(expectedText);
     }
 
@@ -383,7 +383,7 @@ export class WebCommons {
         expectedText: string,
         role?: any,
     ) {
-        const element = (await this.element(locator, locatorType, role)).filter({ hasText: filterText });
+        const element = (await this.findElement(locator, locatorType, role)).filter({ hasText: filterText });
         await expect(element).toContainText(expectedText);
     } 
 
@@ -393,7 +393,7 @@ export class WebCommons {
         locatorType: string,
         role?: any,
     ): Promise<void> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         await expect(element).toBeEnabled();
     }
 
@@ -403,7 +403,7 @@ export class WebCommons {
         locatorType: string,
         role?: any,
     ): Promise<void> {
-        const element = await this.element(locator, locatorType, role);
+        const element = await this.findElement(locator, locatorType, role);
         await expect(element).toBeHidden();
     }
 

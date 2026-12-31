@@ -1,31 +1,21 @@
 import { expect, Page } from "@playwright/test";
 import resultsPage from "../page-elements/results-page-elements.json" with { type: "json" };
-import { WebCommons } from "../../commons/ui/web-commons.ts";
+import { BasePageSteps } from "./base-page-steps.ts";
 
 // This class contains all common methods and step definations related to cookies on login page
-export class ResultsPageSteps {
-    page: Page;
-    web: WebCommons;
-    itemName: string = '';
-    itemPrice: string = '';
+export class ResultsPageSteps extends BasePageSteps {
+    itemName = "";
+    itemPrice = "";
     comparedItemNames: string[] = [];
 
-    constructor(page: Page) {
-        this.page = page;
-        this.web = new WebCommons(this.page);
-        this.itemName = '';
-        this.itemPrice = '';
-        this.comparedItemNames = [];
+    protected override getPageReadyLocator(): string {
+        return resultsPage.searchProductValidationMessage;
     }
 
     // Method to verify results page is displayed
     async verifyResultsPageIsDisplayed() {
-        await this.web.isElementVisible(
-            resultsPage.searchProductValidationMessage,
-            "xpath",
-        );
-        await this.web.waitForLoadPage();
-        await this.web.waitForLoadDOMContent();
+        await this.waitForPageLoad();
+        await this.verifyPageIsReady();
     }
 
     // click on Items checkbox and confirm each checkbox is actually checked
@@ -35,8 +25,8 @@ export class ResultsPageSteps {
 
         for (let index = 0; index < noOfMobiles.length; index++) {
             const mobileIndex = noOfMobiles[index]!;
-            const checkboxSpan = (await this.web.element(resultsPage.addToCompareCheckbox, "xpath")).nth(mobileIndex);
-            const checkboxInput = (await this.web.element(resultsPage.addToCompareCheckboxInput, "xpath")).nth(mobileIndex);
+            const checkboxSpan = (await this.web.findElement(resultsPage.addToCompareCheckbox, "xpath")).nth(mobileIndex);
+            const checkboxInput = (await this.web.findElement(resultsPage.addToCompareCheckboxInput, "xpath")).nth(mobileIndex);
             const productName = (await this.web.getElementText(resultsPage.productName, "xpath", mobileIndex))?.trim() ?? "";
 
             await checkboxSpan.scrollIntoViewIfNeeded();
@@ -53,8 +43,7 @@ export class ResultsPageSteps {
 
     // click on specific element and return the newly opened product description page
     async verifyClickOnSpecificItem(noOfMobile: number): Promise<Page> {
-        await this.web.waitForLoadPage();
-        await this.web.waitForLoadDOMContent();
+        await this.waitForPageLoad();
         this.itemName = (await this.web.getElementText(resultsPage.productName, "xpath", noOfMobile))?.trim() ?? "";
         this.itemPrice = await this.getProductPrice(noOfMobile);
         // console.log(`Product Name on Result Page : ${this.itemName}`);
@@ -71,18 +60,18 @@ export class ResultsPageSteps {
     }
 
     private async getProductPrice(productIndex: number): Promise<string> {
-        const productName = (await this.web.element(
+        const productName = (await this.web.findElement(
             resultsPage.productName,
             "xpath",
         )).nth(productIndex);
-        const productCard = await this.web.element(
+        const productCard = await this.web.findElement(
             "xpath=ancestor::a[1]",
             "xpath",
             undefined,
             {},
             productName,
         );
-        const priceElement = await this.web.element(
+        const priceElement = await this.web.findElement(
             resultsPage.productPrice,
             "xpath",
             undefined,

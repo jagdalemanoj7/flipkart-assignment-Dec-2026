@@ -1,15 +1,11 @@
-import { expect, Page } from "@playwright/test";
-import { WebCommons } from "../../commons/ui/web-commons.ts";
+import { expect } from "@playwright/test";
+import { BasePageSteps } from "./base-page-steps.ts";
 import viewCartPage from "../page-elements/view-cart-page-elements.json" with { type: "json" };
 
 // This class contains all common methods and step definations related to cookies on login page
-export class ViewCartPageSteps {
-    page: Page;
-    web: WebCommons;
-
-    constructor(page: Page) {
-        this.page = page;
-        this.web = new WebCommons(this.page);
+export class ViewCartPageSteps extends BasePageSteps {
+    protected override getPageReadyLocator(): string {
+        return "//a[contains(@href, '/viewcart')]";
     }
 
     async verifyItemAndTotalAmountInCart(
@@ -17,25 +13,26 @@ export class ViewCartPageSteps {
         expectedPrice: string,
     ): Promise<void> {
         await expect(this.page).toHaveURL(/\/viewcart(?:[/?]|$)/);
-        const item = await this.web.element(expectedItemName, "getByText", undefined, {
+        await this.verifyPageIsReady();
+        const item = await this.web.findElement(expectedItemName, "getByText", undefined, {
             exact: true,
         });
         await expect(item).toBeVisible();
         const cartItemPrice = (
-            await this.web.element(expectedPrice, "getByText", undefined, {
+            await this.web.findElement(expectedPrice, "getByText", undefined, {
                 exact: true,
             })
         ).filter({ visible: true }).first();
         await expect(cartItemPrice).toBeVisible();
 
-        const totalAmountLabel = await this.web.element(
+        const totalAmountLabel = await this.web.findElement(
             viewCartPage.totalAmountLabel,
             "getByText",
             undefined,
             { exact: true },
         );
         await expect(totalAmountLabel).toBeVisible();
-        const totalAmountRow = await this.web.element(
+        const totalAmountRow = await this.web.findElement(
             "xpath=..",
             "xpath",
             undefined,
@@ -45,7 +42,7 @@ export class ViewCartPageSteps {
         const actualPriceText = await totalAmountRow.innerText();
         let expectedAmount = Number(this.getAmountDigits(expectedPrice));
         const protectionFeeLabel = (
-            await this.web.element("Protect Promise Fee", "getByText", undefined, {
+            await this.web.findElement("Protect Promise Fee", "getByText", undefined, {
                 exact: true,
             })
         ).last();
@@ -80,7 +77,7 @@ export class ViewCartPageSteps {
 
     async increaseProductQuantity(expectedItemName: string): Promise<void> {
         const quantityDropdown = (
-            await this.web.element("Qty: 1", "getByText", undefined, {
+            await this.web.findElement("Qty: 1", "getByText", undefined, {
                 exact: true,
             })
         ).filter({ visible: true }).first();
@@ -88,7 +85,7 @@ export class ViewCartPageSteps {
         await quantityDropdown.click();
 
         const quantityTwoOption = (
-            await this.web.element("2", "getByText", undefined, {
+            await this.web.findElement("2", "getByText", undefined, {
                 exact: true,
             })
         ).filter({ visible: true }).first();
@@ -96,7 +93,7 @@ export class ViewCartPageSteps {
         await quantityTwoOption.click();
 
         const confirmationMessage = `You've changed ${expectedItemName} quantity to 2`;
-        const confirmation = await this.web.element(
+        const confirmation = await this.web.findElement(
             confirmationMessage,
             "getByText",
             undefined,
@@ -107,14 +104,14 @@ export class ViewCartPageSteps {
 
     async removeItemFromCart(): Promise<void> {
         const removeOption = (
-            await this.web.element("Remove", "getByText", undefined, {
+            await this.web.findElement("Remove", "getByText", undefined, {
                 exact: true,
             })
         ).filter({ visible: true }).first();
         await expect(removeOption).toBeVisible();
         await removeOption.click();
 
-        const removedMessage = await this.web.element(
+        const removedMessage = await this.web.findElement(
             /item removed from (your )?cart/i,
             "getByText",
         );
@@ -122,13 +119,13 @@ export class ViewCartPageSteps {
     }
 
     async verifyEmptyCartScreen(): Promise<void> {
-        const missingItemsMessage = await this.web.element(
+        const missingItemsMessage = await this.web.findElement(
             "Missing Cart items?",
             "getByText",
             undefined,
             { exact: true },
         );
-        const continueShoppingMessage = await this.web.element(
+        const continueShoppingMessage = await this.web.findElement(
             "Continue Shopping",
             "getByText",
             undefined,

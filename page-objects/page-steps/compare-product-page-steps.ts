@@ -1,18 +1,13 @@
-import { expect, Page } from "@playwright/test";
+import { expect } from "@playwright/test";
 import resultsPage from "../page-elements/results-page-elements.json" with { type: "json" };
 import compareProductPage from "../page-elements/compare-product-page-elements.json" with { type: "json" };
-import { WebCommons } from "../../commons/ui/web-commons.ts";
+import { BasePageSteps } from "./base-page-steps.ts";
 import config from "../../config/config.json" with { type: "json" };
 
 // This class will contain all the common methods or step definitions related to the login page of the application.
-export class CompareProductPageSteps {
-    page: Page;
-    web: WebCommons;
-
-    // Constructor to initialize the page and web commons
-    constructor(page: Page) {
-        this.page = page;
-        this.web = new WebCommons(this.page);
+export class CompareProductPageSteps extends BasePageSteps {
+    protected override getPageReadyLocator(): string {
+        return compareProductPage.compareHeader;
     }
 
     async verifyAddedToCompareTray(noOfMobiles: number[], keys: string, expectedItemNames?: string[]) {
@@ -26,9 +21,9 @@ export class CompareProductPageSteps {
         }
         await this.web.isElementVisible(resultsPage.compareTray, "xpath");
         await this.web.click(resultsPage.compareTray, "xpath");
-        await this.web.isElementVisible(compareProductPage.compareHeader, "xpath");
+        await this.verifyPageIsReady();
 
-        const compareItems = await this.web.element(compareProductPage.productNameInCompareTray, "xpath");
+        const compareItems = await this.web.findElement(compareProductPage.productNameInCompareTray, "xpath");
         await expect(compareItems.first()).toBeVisible({ timeout: 10000 });
         const elementCount = await this.web.fetchElementCount(compareProductPage.productNameInCompareTray, "xpath");
         expect(elementCount).toBeGreaterThanOrEqual(itemName.length);

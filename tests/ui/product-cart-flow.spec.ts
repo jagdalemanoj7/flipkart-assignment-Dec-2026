@@ -7,6 +7,7 @@ import { ProductDescriptionPageSteps } from "../../page-objects/page-steps/produ
 import { ViewCartPageSteps } from "../../page-objects/page-steps/view-cart-page-steps.ts"
 import data from "../../testdata/ui/data.json" with { type: "json" };
 
+0
 let resultsPage: ResultsPageSteps;
 let loginPage: LoginPageSteps;
 let homePage: HomePageSteps;
@@ -16,8 +17,8 @@ let viewCartPage: ViewCartPageSteps
 let testData: any;
 let testInfo: TestInfo;
 
-test.describe("Login Page Feature Test", () => {
-    // Before each test, initialize the page objects and launch the application.
+test.describe("Product Cart Flow", () => {
+    
     test.beforeEach(async ({ page }) => {
         resultsPage = new ResultsPageSteps(page);
         loginPage = new LoginPageSteps(page);

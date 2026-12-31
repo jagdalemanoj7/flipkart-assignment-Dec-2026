@@ -9,6 +9,30 @@
         "cartLabel":"Go to cart"
         
     },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
     "Verify login functionality with valid credentials":{
         "username":"bharattechacademy5@outlook.com",
         "password":"BharathTechAcademy#1234"
@@ -20,5 +44,11 @@
     "Verify logout functionality with valid credentials":{
         "username":"bharattechacademy5@outlook.com",
         "password":"BharathTechAcademy#1234"
+    },
+    "Product cart flow":{
+        "productName":"Sample phone",
+        "productPrice":"₹1,234",
+        "protectionFee":"₹129",
+        "cartTotal":"₹1,363"
     }
 }
