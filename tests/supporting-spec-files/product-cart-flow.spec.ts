@@ -23,6 +23,7 @@ async function openMockProductPage(page: Page, productMarkup: string): Promise<v
                         <div id="quantity-two">2</div>
                         <div>3</div>
                     </div>
+                    <button id="remove">Remove</button>
                     <script>
                         if (sessionStorage.getItem("cart-added") === "yes") {
                             document.querySelector("#product").innerHTML =
@@ -40,6 +41,16 @@ async function openMockProductPage(page: Page, productMarkup: string): Promise<v
                             confirmation.textContent =
                                 "You've changed ${productName} quantity to 2";
                             document.body.append(confirmation);
+                        });
+                        document.querySelector("#remove").addEventListener("click", () => {
+                            document.querySelector("#product").remove();
+                            const confirmation = document.createElement("div");
+                            confirmation.textContent = "Item removed from cart";
+                            document.body.append(confirmation);
+                            const emptyCart = document.createElement("section");
+                            emptyCart.innerHTML =
+                                "<div>Missing Cart items?</div><a>Continue Shopping</a>";
+                            document.body.append(emptyCart);
                         });
                     </script>
                 </main>`,
@@ -113,6 +124,8 @@ test.describe("Product cart CTA variants", () => {
             productName,
             productPrice,
         );
+        await new ViewCartPageSteps(page).removeItemFromCart();
+        await new ViewCartPageSteps(page).verifyEmptyCartScreen();
     });
 
     test("retries after a network error and stops once the item is in cart", async ({ page }) => {

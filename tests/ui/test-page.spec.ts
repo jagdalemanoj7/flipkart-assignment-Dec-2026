@@ -62,45 +62,8 @@ test.describe("Login Page Feature Test", () => {
             resultsPage.itemName,
             resultsPage.itemPrice,
         );
-        await viewCartPage.increaseProductQuantity(resultsPage.itemName);
+        await viewCartPage.removeItemFromCart();
+        await viewCartPage.verifyEmptyCartScreen();
     });
 
-    /*  // Verify login functionality with valid credentials.
-    test("Verify login functionality with valid credentials", async ({ }, testInfo: TestInfo) => {
-        testData = data[testInfo.title as keyof typeof data];
-        await cookiesPage.verifyCookiesPopupIsDisplayed();
-        await cookiesPage.verifyCookiesPageSelectionButtons();
-        await cookiesPage.clickOnSelectionButton("Allow All");
-        await cookiesPage.verifyCookiesPopupClosed();
-        await loginPage.verifyLoginPageIsDisplayed();
-        await loginPage.provideCredentials(
-            testData["username"],
-            testData["password"]
-        );
-        await loginPage.clickOnLoginButton();
-        await signinPage.validateSignInPage()
-        await signinPage.provideUsername(testData["username"]);
-        await signinPage.clickOnContinue();
-        await signinPage.providePassword(testData["password"]);
-        await signinPage.clickOnContinue();
-        await homePage.verifyHomePageIsDisplayed();
-    });
-
-    // Verify login functionality with invalid credentials.
-    test("Verify login functionality with invalid credentials", async ({ }, testInfo: TestInfo) => {
-        testData = data[testInfo.title as keyof typeof data];
-        await cookiesPage.verifyCookiesPopupIsDisplayed();
-        await cookiesPage.verifyCookiesPageSelectionButtons();
-        await cookiesPage.clickOnSelectionButton("Allow All");
-        await cookiesPage.verifyCookiesPopupClosed();
-        await loginPage.verifyLoginPageIsDisplayed();
-        await loginPage.provideCredentials(
-            testData["username"],
-            testData["password"]
-        );
-        await loginPage.clickOnLoginButton();
-        await signinPage.validateSignInPage();
-    });
-*/
-    // Verify logout functionality with valid credentials.
 });

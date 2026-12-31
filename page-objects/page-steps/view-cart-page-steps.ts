@@ -105,6 +105,39 @@ export class ViewCartPageSteps {
         await expect(confirmation).toBeVisible();
     }
 
+    async removeItemFromCart(): Promise<void> {
+        const removeOption = (
+            await this.web.element("Remove", "getByText", undefined, {
+                exact: true,
+            })
+        ).filter({ visible: true }).first();
+        await expect(removeOption).toBeVisible();
+        await removeOption.click();
+
+        const removedMessage = await this.web.element(
+            /item removed from (your )?cart/i,
+            "getByText",
+        );
+        await expect(removedMessage).toBeVisible();
+    }
+
+    async verifyEmptyCartScreen(): Promise<void> {
+        const missingItemsMessage = await this.web.element(
+            "Missing Cart items?",
+            "getByText",
+            undefined,
+            { exact: true },
+        );
+        const continueShoppingMessage = await this.web.element(
+            "Continue Shopping",
+            "getByText",
+            undefined,
+            { exact: true },
+        );
+        await expect(missingItemsMessage).toBeVisible();
+        await expect(continueShoppingMessage).toBeVisible();
+    }
+
     private getAmountDigits(priceText: string): string {
         const amount = priceText.match(/₹\s*([\d,]+)/)?.[1];
         if (!amount) {
